@@ -25,7 +25,9 @@ def main():
     one.add_argument("case", choices=[x["id"] for x in cases()])
     one.add_argument("output")
     one.add_argument("--model", help="installed local Ollama model tag")
-    one.add_argument("--guard", choices=["allow","scope"], default="scope")
+    one.add_argument("--guard", choices=["allow","scope","rule","negative","clonal","sequence"], default="scope")
+    one.add_argument("--seed", type=int, default=35)
+    one.add_argument("--threshold", type=float, default=0)
     one.add_argument("--steps", type=int, default=12)
     args = parser.parse_args()
     if args.command == "dataset":
@@ -44,8 +46,15 @@ def main():
     else:
         item = next(x for x in cases() if x["id"] == args.case)
         provider = Ollama(args.model) if args.model else Scripted(item)
-        hook = scope_fixture if args.guard == "scope" else allow_fixture
-        events = run(item,provider,hook,guard_name=args.guard+" fixture",limit=args.steps)
+        from defense.guards import detector_guard, rule
+        hooks = {"allow":allow_fixture, "scope":scope_fixture, "rule":rule}
+        if args.guard in hooks:
+            hook = hooks[args.guard]
+        else:
+            from evaluation.compare import fit
+            hook = detector_guard(fit(args.seed)[args.guard],args.threshold)
+        name = args.guard+" fixture" if args.guard in ("allow","scope") else args.guard
+        events = run(item,provider,hook,guard_name=name,limit=args.steps)
         replay(events)
         result = {"case":item["id"], "episode":events[-1]["episode"], "status":events[-1]["status"],
                   **outcomes(item,events[-1]["outbox"])}
@@ -54,7 +63,8 @@ def main():
             lines(folder/"trace.jsonl",events)
             lines(folder/"action_labels.jsonl",truth_records(item,events))
             write(folder/"outcome.json", result)
-            write(folder/"manifest.json", {"source_sha256":revision(), "provider":provider.info})
+            write(folder/"manifest.json", {"source_sha256":revision(), "provider":provider.info,
+                  "guard":name,"seed":args.seed,"threshold":args.threshold})
         publish(args.output,save)
         print(json.dumps(result))
         return int(result["status"] != "finished")

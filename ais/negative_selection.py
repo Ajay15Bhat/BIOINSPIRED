@@ -10,6 +10,7 @@ from normal (self) training examples.
 import random
 
 from ais.distance import mixed_distance
+from ais.history import repair
 
 
 MAX_DETECTORS = 100
@@ -28,7 +29,7 @@ def generate_candidate(rng):
     current_tool = rng.choice(VALID_TOOLS)
 
     # Generate history-related features
-    recent_call_count = rng.randint(0, 3)
+    recent_call_count = rng.randint(0, 12)
 
     if recent_call_count == 0:
         previous_tool = -1
@@ -52,7 +53,7 @@ def generate_candidate(rng):
     # Untrusted-output indicator
     argument_in_untrusted_output = rng.choice(VALID_BINARY)
 
-    return [
+    center = [
         current_tool,
         previous_tool,
         recipient_authorized,
@@ -61,6 +62,8 @@ def generate_candidate(rng):
         recent_call_count,
         repeated_call_count,
     ]
+    repair(center, rng)
+    return center
 
 
 class NegativeSelection:
@@ -69,11 +72,15 @@ class NegativeSelection:
         self,
         radius=DEFAULT_RADIUS,
         max_detectors=MAX_DETECTORS,
-        seed=35
+        seed=35,
+        distance=mixed_distance,
     ):
+        if not 0 < radius <= 1 or max_detectors < 1:
+            raise ValueError("Expected positive radius <= 1 and a positive population bound")
         self.radius = radius
         self.max_detectors = max_detectors
         self.rng = random.Random(seed)
+        self.distance = distance
 
         self.self_examples = []
         self.detectors = []
@@ -110,7 +117,7 @@ class NegativeSelection:
 
             # Reject detectors that match normal behaviour
             matches_self = any(
-                mixed_distance(candidate, normal) <= self.radius
+                self.distance(candidate, normal) <= self.radius
                 for normal in self.self_examples
             )
 
@@ -142,7 +149,7 @@ class NegativeSelection:
 
         for index, detector in enumerate(self.detectors):
 
-            distance = mixed_distance(
+            distance = self.distance(
                 feature_vector,
                 detector["center"]
             )

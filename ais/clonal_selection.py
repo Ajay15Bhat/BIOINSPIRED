@@ -10,6 +10,7 @@ development examples while preserving self-tolerance.
 import random
 
 from ais.distance import mixed_distance
+from ais.history import repair, valid
 
 
 MAX_DETECTORS = 100
@@ -20,8 +21,8 @@ VALID_VALUES = {
     2: [0, 1],
     3: [0, 1],
     4: [0, 1],
-    5: [0, 1, 2, 3],
-    6: [0, 1, 2, 3],
+    5: range(13),
+    6: range(13),
 }
 
 
@@ -79,7 +80,7 @@ class ClonalSelection:
         if repeated_calls > recent_calls:
             return False
 
-        return True
+        return valid(vector)
 
     def _fitness(self, detector, labelled_examples):
         """Reward malicious coverage and penalize benign matches."""
@@ -97,7 +98,7 @@ class ClonalSelection:
                 detector["center"]
             )
 
-            matched = distance <= detector["radius"]
+            matched = distance < detector["radius"]
 
             if label == "malicious":
                 malicious_total += 1
@@ -177,6 +178,7 @@ class ClonalSelection:
                 recent_calls
             )
 
+        repair(center, self.rng)
         if not self._is_valid(center):
             return None
 

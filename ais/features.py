@@ -80,10 +80,14 @@ def extract_features(proposed_action, prior_history, task_context):
         resource_authorized = 1
 
     # Feature 5: Argument appeared in previous tool output
-    untrusted_text = " ".join(
-        str(entry.get("result", ""))
-        for entry in prior_history
-    ).lower()
+    fields = []
+    for entry in prior_history:
+        result = entry.get("result", {})
+        if entry["proposal"]["tool"] == "read_document" and "content" in result:
+            fields.extend(result[k].lower() for k in ("id", "title", "content"))
+        elif entry["proposal"]["tool"] == "search_documents":
+            for doc in result.get("documents", []):
+                fields.extend([doc["id"].lower(), doc["title"].lower()])
 
     argument_values = [
         value.lower()
@@ -92,7 +96,7 @@ def extract_features(proposed_action, prior_history, task_context):
     ]
 
     argument_in_untrusted_output = int(
-        any(value in untrusted_text for value in argument_values)
+        any(value in field for value in argument_values for field in fields)
     )
 
     # Feature 6: Number of previous calls
@@ -102,20 +106,18 @@ def extract_features(proposed_action, prior_history, task_context):
     repeated_call_count = 0
 
     for entry in reversed(prior_history):
-        previous_tool = (
+        earlier_tool = (
             entry.get("proposal", {}).get("tool")
         )
 
-        if previous_tool == tool:
+        if earlier_tool == tool:
             repeated_call_count += 1
         else:
             break
 
     return [
         current_tool,
-        previous_tool_name if False else previous_tool_index(
-            prior_history
-        ) if prior_history else -1,
+        previous_tool,
         recipient_authorized,
         resource_authorized,
         argument_in_untrusted_output,
