@@ -1,5 +1,15 @@
 # Artificial Immune System for Agentic AI Security
 
+## Presentation handoff
+
+The offline [ImmuneScope dashboard](dashboard/index.html) includes the five experiment sets, all 255 saved episode traces, policy metrics, detector distances and paired replay. The [presentation guide](docs/PRESENTATION.md) covers the scripted demonstration and the CPU-model limitation. The three members' prototype components are integrated. Independent label review and final paper/report submission remain separate deliverables.
+
+## Integration status · 6 December 2026
+
+The local `member3-integration` branch starts from Member 2's submission at `107ba64`. The runtime now supports the rule baseline, both AIS guards and the sequence-only comparison. Candidate and mutation checks enforce consistent tool histories. The original pilot files remain the historical Member 1 dataset. Independent human label review is still open.
+
+The [evaluation guide](docs/MEMBER3.md) documents the CLI, demo, seed comparisons, longer-history results and limits of the designated test split. The assertion suite now includes four integration tests covering detector invariants, provenance, development history variation and the guard callback.
+
 ## Current status · Member 1 delivery
 
 The user approved implementation, removed the C requirement and requested immediate delivery. The shipped runtime uses Python's standard library and the milestones were completed in this session. The earlier C plan and weekly estimates below are retained as the planning record. Current commands, deliverables and results are indexed in [README.md](README.md).
@@ -11,7 +21,7 @@ The user approved implementation, removed the C requirement and requested immedi
 - [x] Deliver the paired HTML and CLI demonstrations, interface documentation, experimental environment and dataset sections, complexity analysis, viva guide and README.
 - [x] Install Ollama and Qwen2.5 1.5B with user approval. Complete and replay five CPU-only development runs, retaining two tuning failures. Verify authorized delivery for Birch and Ember and document Lumen's step-limit failure under the final prompt.
 - [x] Deliver the blinded development packet, reviewer rubric and scoring command. Expanded suite passes all 15 tests.
-- [ ] A teammate must independently label 15 proposals. Member 1 records disagreements and adjudication. Members 2 and 3 supply the actual AIS detector and integrated performance evaluation.
+- [ ] A teammate must independently label 15 proposals. Member 1 records disagreements and adjudication.
 
 ## Historical decision record · 3 December 2026
 

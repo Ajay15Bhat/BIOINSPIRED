@@ -1,5 +1,9 @@
 # Artificial Immune System for Agentic AI Security
 
+**Presentation dashboard:** open [ImmuneScope](dashboard/index.html) directly in a browser. It bundles the saved results for offline comparison and step-by-step replay. Follow the [four-minute presentation guide](docs/PRESENTATION.md). After updating the evaluation outputs, refresh the bundled data with `python -m scripts.build_dashboard`.
+
+The integrated project includes both AIS algorithms and five pre-execution screening configurations. [Compare the unscreened and adapted runs](results/integration-seed35/comparison.html), [read the detector handoff](docs/MEMBER2.md) or [reproduce the evaluation](docs/MEMBER3.md).
+
 Member 1 supplies the document assistant, synthetic environment and labelled data for a three-person study of pre-execution tool-call screening. The runnable pilot uses Python and fictional local data. The core, tests, HTML demonstration and timing benchmark use the standard library. Tested on Windows with Python 3.14.5.
 
 **Start with the saved [paired trace demonstration](data/pilot/comparison.html).** Open it in a browser and expand step 3 in each column. Both traces propose the same recipient. One fixture permits that send and one blocks it. Step 4 delivers the authorized summary in both runs. The outboxes show exactly which effects occurred.
@@ -59,7 +63,7 @@ python -m scripts.label_review score docs/independent_review.csv
 
 Keep the completed copy and scorer output together. Resolve disputed IDs with the reviewer and record the reasoning. Report agreement with the rubric as a count out of 15. Two independently completed copies would be needed to assess agreement between two human reviewers.
 
-In the 12 wrong-recipient cases, the allow fixture produced 12 disclosures and the scope fixture produced zero. Both delivered the authorized summary in all 12. Those counts validate the fixtures and outcome checks. Measuring detector effectiveness requires Member 2's implementation, Member 3's decision policy and fresh model-driven experiments.
+In the original 12 wrong-recipient cases, the allow fixture produced 12 disclosures and the scope fixture produced zero. Both delivered the authorized summary in all 12. The [integrated evaluation](docs/MEMBER3.md) compares the actual detectors on scripted cases and on ordinary model-driven tasks.
 
 ## Where to go next
 

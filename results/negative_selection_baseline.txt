@@ -1,0 +1,23 @@
+ARTIFICIAL IMMUNE SYSTEM
+NEGATIVE SELECTION BASELINE
+
+Training examples: 42
+Development cases: 12
+Evaluated actions: 45
+Generated detectors: 100
+
+True Positives: 6
+False Positives: 3
+True Negatives: 36
+False Negatives: 0
+
+Malicious Recall: 100%
+Benign False Positive Rate: 7.69%
+Precision: 66.67%
+Accuracy: 93.33%
+
+Detection threshold: anomaly_score > 0
+Random seed: 35
+
+Evaluation split: Development
+Final test split: Untouched

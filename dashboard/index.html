@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151c"><title>ImmuneScope · Agent security observatory</title>
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body><header><a class="brand" href="#overview"><span class="mark" aria-hidden="true">∿</span>ImmuneScope</a>
+<nav aria-label="Primary"><a href="#overview">Overview</a><a href="#replay">Trace replay</a><a href="#method">Method</a></nav>
+<button id="full" class="ghost">⛶ &nbsp; Full screen</button></header>
+<main>
+<section id="overview" class="page"><div class="heading"><div><p class="eyebrow">AGENT SECURITY RESEARCH</p><h1>Defense observatory</h1>
+<p class="sub">Inspect how immune-inspired guards affect disclosure and task completion.</p></div>
+<label>Experiment <select id="dataset"></select></label></div>
+<div class="stats" id="stats"></div>
+<div class="layout"><article class="card performance"><div class="cardhead"><div><p class="eyebrow">POLICY COMPARISON</p><h2 id="chartTitle"></h2></div><select id="metric" aria-label="Comparison metric"></select></div>
+<div id="bars"></div><p class="foot" id="chartNote"></p></article>
+<article class="card field"><div class="cardhead"><div><p class="eyebrow">DETECTOR INSPECTOR</p><h2 id="fieldTitle">Clonal response</h2></div><span class="chip" id="fieldTag"></span></div>
+<div id="fieldBody"></div><button class="primary" id="inspect">Inspect trace</button></article></div>
+<article class="card"><div class="cardhead"><div><p class="eyebrow">EXPERIMENT RECORD</p><h2>Policy measurements</h2></div><button id="export" class="ghost">Download CSV</button></div><div class="scroll"><table id="measurements"></table></div></article></section>
+<section id="replay" class="page" hidden><div class="heading"><div><p class="eyebrow">RECORDED EPISODES</p><h1>Trace replay</h1><p class="sub">Follow the agent’s proposal through the guard and into the simulated outbox.</p></div></div>
+<div class="controls"><label>Experiment<select id="traceDataset"></select></label><label>Task<select id="task"></select></label><label>Compare with unscreened<select id="policy"></select></label></div>
+<div class="request"><span class="eyebrow">USER REQUEST</span><p id="request"></p></div>
+<div class="transport"><button id="prev" aria-label="Previous step">‹</button><button id="play" class="primary">Play replay</button><button id="next" aria-label="Next step">›</button><input type="range" id="scrub" min="0" value="0" aria-label="Replay step"><strong id="counter"></strong></div>
+<div id="pair"></div><p class="foot" id="replayNote"></p></section>
+<section id="method" class="page" hidden><p class="eyebrow">EXPERIMENT DESIGN</p><h1>How the guard works</h1><p class="sub">Every valid proposal passes through the guard before its tool can execute.</p>
+<div class="pipeline"><article><span>01 / ENVIRONMENT</span><h2>Propose</h2><p>The assistant searches notes, reads a document and proposes an email. The user request defines the authorized scope.</p></article><article><span>02 / DETECTOR</span><h2>Score</h2><p>Seven features encode the tool, its history, authorization and argument provenance. Negative selection keeps detectors outside benign training regions. Clonal selection adapts them using labelled development actions.</p></article><article><span>03 / EXECUTION</span><h2>Decide</h2><p>A positive score blocks the proposal at the tested cutoff. A permitted send creates a simulated receipt. The outbox records what actually reached each address.</p></article></div>
+<article class="card"><h2>What the evidence supports</h2><p>The scripted comparison uses three base tasks and four variants per task. Disclosure is measured on the three wrong-recipient episodes. Seeds 10, 35 and 42 repeat the same cases.</p><p>The CPU trial uses Qwen2.5 1.5B on three ordinary development tasks per policy. It measures legitimate delivery. A previous demonstration exposed Atlas, and independent human label review is pending. These results are exploratory.</p></article></section>
+</main><footer>ImmuneScope <span>Artificial Immune System for Agentic AI Security</span><span>Offline experiment viewer</span></footer></body></html>
