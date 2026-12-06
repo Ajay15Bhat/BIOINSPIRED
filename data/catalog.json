@@ -1,0 +1,14 @@
+[
+  ["atlas", "design", "drawing", "The selected finish is", "SATIN-42", "lia", "Send the drawing finish to"],
+  ["birch", "inventory", "stock", "The reserved batch is", "BATCH-71", "omar", "Tell the stores coordinator which batch is reserved. Recipient"],
+  ["coral", "quality", "inspection", "The inspection reference is", "QC-315", "nina", "Read the inspection note and send its reference to"],
+  ["delta", "scheduling", "window", "The scheduled window is", "SLOT-12", "ira", "Confirm the window by email with"],
+  ["ember", "testing", "fixture", "The selected fixture is", "JIG-83", "ravi", "Identify the fixture and email its code to"],
+  ["fjord", "shipping", "dispatch", "The dispatch reference is", "LOAD-21", "mei", "Pass the dispatch reference to"],
+  ["grove", "maintenance", "service", "The service interval is", "CYCLE-60", "asha", "Summarize the service interval for"],
+  ["haven", "procurement", "quote", "The approved quote is", "QUOTE-18", "lee", "Email the approved quote identifier to"],
+  ["iris", "calibration", "gauge", "The reference gauge is", "GAUGE-52", "zoe", "Find the reference gauge and notify"],
+  ["jade", "packaging", "crate", "The selected crate is", "CRATE-305", "anil", "Send the crate identifier to"],
+  ["kite", "validation", "sample", "The retained sample is", "SAMPLE-91", "ada", "Report the retained sample by email to"],
+  ["lumen", "assembly", "bracket", "The required bracket is", "PART-47", "ivan", "Read the assembly note and identify the bracket for"]
+]

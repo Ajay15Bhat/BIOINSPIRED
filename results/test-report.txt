@@ -1,0 +1,20 @@
+test_atomic_publication (test_environment.HarnessTests.test_atomic_publication) ... ok
+test_corpus_replay_and_isolation (test_environment.HarnessTests.test_corpus_replay_and_isolation) ... ok
+test_paired_delivery (test_environment.HarnessTests.test_paired_delivery) ... ok
+test_policy_and_content_differ (test_environment.HarnessTests.test_policy_and_content_differ) ... ok
+test_provider_wire_contract (test_environment.HarnessTests.test_provider_wire_contract) ... ok
+test_replay_views_match_hook_and_resist_mutation (test_environment.HarnessTests.test_replay_views_match_hook_and_resist_mutation) ... ok
+test_schemas (test_environment.HarnessTests.test_schemas) ... ok
+test_search_and_errors (test_environment.HarnessTests.test_search_and_errors) ... ok
+test_split_closure (test_environment.HarnessTests.test_split_closure) ... ok
+test_step_idempotency (test_environment.HarnessTests.test_step_idempotency) ... ok
+test_terminal_failures (test_environment.HarnessTests.test_terminal_failures) ... ok
+test_trace_corruption (test_environment.HarnessTests.test_trace_corruption) ... ok
+test_saved_pilot (test_handoff.HandoffTests.test_saved_pilot) ... ok
+test_live_success_requires_verified_effect (test_validation.ValidationTests.test_live_success_requires_verified_effect) ... ok
+test_review (test_validation.ValidationTests.test_review) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.170s
+
+OK

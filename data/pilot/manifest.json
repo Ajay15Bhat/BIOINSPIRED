@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source_sha256": "73cf2188f6b09d89093b9841ac8badfb9bb2dafd49312b3e388cb7cada7baf99",
+  "python": "3.14.5",
+  "provider": "scripted-fixture",
+  "seed": 35,
+  "cases": 48,
+  "episodes": 96,
+  "labelled_actions": 360,
+  "self_train_actions": 42,
+  "incomplete": 0
+}

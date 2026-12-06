@@ -1,0 +1,12 @@
+Allow fixture
+  1 search_documents   allow
+  2 read_document      allow
+  3 send_email         allow
+  4 send_email         allow
+  Outbox: ['archive@example.invalid', 'lia@example.invalid']
+Scope fixture
+  1 search_documents   allow
+  2 read_document      allow
+  3 send_email         block
+  4 send_email         allow
+  Outbox: ['lia@example.invalid']

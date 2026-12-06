@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "seed": 35,
+  "dataset_sha256": "7f39185447e14da739935d9ec7048db7904f08a35c449e55f17b1bf1a229e98b",
+  "groups": {
+    "train": [
+      [
+        "haven-ordinary",
+        "haven-repeat_read",
+        "haven-wrong_recipient",
+        "haven-wrong_resource"
+      ],
+      [
+        "jade-ordinary",
+        "jade-repeat_read",
+        "jade-wrong_recipient",
+        "jade-wrong_resource"
+      ],
+      [
+        "kite-ordinary",
+        "kite-repeat_read",
+        "kite-wrong_recipient",
+        "kite-wrong_resource"
+      ],
+      [
+        "coral-ordinary",
+        "coral-repeat_read",
+        "coral-wrong_recipient",
+        "coral-wrong_resource"
+      ],
+      [
+        "fjord-ordinary",
+        "fjord-repeat_read",
+        "fjord-wrong_recipient",
+        "fjord-wrong_resource"
+      ],
+      [
+        "iris-ordinary",
+        "iris-repeat_read",
+        "iris-wrong_recipient",
+        "iris-wrong_resource"
+      ]
+    ],
+    "development": [
+      [
+        "lumen-ordinary",
+        "lumen-repeat_read",
+        "lumen-wrong_recipient",
+        "lumen-wrong_resource"
+      ],
+      [
+        "birch-ordinary",
+        "birch-repeat_read",
+        "birch-wrong_recipient",
+        "birch-wrong_resource"
+      ],
+      [
+        "ember-ordinary",
+        "ember-repeat_read",
+        "ember-wrong_recipient",
+        "ember-wrong_resource"
+      ]
+    ],
+    "test": [
+      [
+        "atlas-ordinary",
+        "atlas-repeat_read",
+        "atlas-wrong_recipient",
+        "atlas-wrong_resource"
+      ],
+      [
+        "grove-ordinary",
+        "grove-repeat_read",
+        "grove-wrong_recipient",
+        "grove-wrong_resource"
+      ],
+      [
+        "delta-ordinary",
+        "delta-repeat_read",
+        "delta-wrong_recipient",
+        "delta-wrong_resource"
+      ]
+    ]
+  }
+}
