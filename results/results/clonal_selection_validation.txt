@@ -1,0 +1,41 @@
+
+ARTIFICIAL IMMUNE SYSTEM
+CLONAL SELECTION - GROUPED VALIDATION
+
+Validation method: 3-fold grouped validation
+Training examples: 42 benign examples
+Development actions: 45
+Development groups: Lumen, Birch, Ember
+Final test set: Untouched
+
+NEGATIVE SELECTION:
+True Positives: 6
+False Positives: 3
+True Negatives: 36
+False Negatives: 0
+Recall: 100%
+False Positive Rate: 7.69%
+Precision: 66.67%
+Accuracy: 93.33%
+
+CLONAL SELECTION:
+True Positives: 6
+False Positives: 0
+True Negatives: 39
+False Negatives: 0
+Recall: 100%
+False Positive Rate: 0%
+Precision: 100%
+Accuracy: 100%
+
+IMPROVEMENT:
+False positives reduced: 3
+False Positive Rate reduction: 7.69 percentage points
+Accuracy improvement: 6.67 percentage points
+Recall maintained: 100%
+
+LIMITATIONS:
+Small synthetic dataset.
+Only six malicious development actions.
+Results do not establish general attack resistance.
+Final test set was not used.
